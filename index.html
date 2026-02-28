@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoNavbat - Mashina Navbat Tizimi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-car-side"></i>
+                <span>Auto<strong>Navbat</strong></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Bosh sahifa</a></li>
+                <li><a href="#cars">Mashinalar</a></li>
+                <li><a href="#queue">Navbat</a></li>
+                <li><a href="#about">Biz haqimizda</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('loginModal')">Kirish</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Ro'yxatdan o'tish</button>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">
+                    <i class="fas fa-bolt"></i> Tez va Qulay Xizmat
+                </span>
+                <h1>Mashina va Metan Gaz <span class="gradient-text">Navbat Tizimi</span></h1>
+                <p>Mashinangiz uchun navbatga yozing, vaqtingizni tejang. Metan gaz to'ldirish va texnik xizmat ko'rsatish uchun onlayn navbat tizimi.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg" onclick="openModal('registerModal')">
+                        <i class="fas fa-user-plus"></i> Hozir Ro'yxatdan O'ting
+                    </button>
+                    <a href="#cars" class="btn btn-glass btn-lg">
+                        <i class="fas fa-play-circle"></i> Ko'proq bilish
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="1500">0</span>
+                        <span class="stat-label">Foydalanuvchilar</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="350">0</span>
+                        <span class="stat-label">Mashinalar</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="25">0</span>
+                        <span class="stat-label">Stansiyalar</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="car-showcase">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80" alt="Mashina" class="showcase-img">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-gas-pump"></i>
+                        <span>Metan Gaz</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-clock"></i>
+                        <span>10 daqiqa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="var(--bg-primary)"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section class="section cars-section" id="cars">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Mashinalar</span>
+                <h2>Mashina va Transport Turlari</h2>
+                <p>Bizning tizimda turli xil transport vositalari uchun navbat olishingiz mumkin</p>
+            </div>
+            <div class="cars-grid">
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&q=80" alt="Sedan mashina">
+                        <div class="car-badge">Mashhur</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Sedan Mashinalar</h3>
+                        <p>Oilaviy va kundalik foydalanish uchun qulay sedanlar</p>
+                        <div class="car-features">
+                            <span><i class="fas fa-gas-pump"></i> Metan/Benzin</span>
+                            <span><i class="fas fa-users"></i> 5 o'rin</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="openModal('registerModal')">Navbatga yozilish</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80" alt="SUV mashina">
+                        <div class="car-badge new">Yangi</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>SUV va Krossoverlar</h3>
+                        <p>Kuchli va keng SUV hamda krossover avtomobillar</p>
+                        <div class="car-features">
+                            <span><i class="fas fa-gas-pump"></i> Metan/Dizel</span>
+                            <span><i class="fas fa-users"></i> 7 o'rin</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="openModal('registerModal')">Navbatga yozilish</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Elektromobil">
+                        <div class="car-badge eco">Eko</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Elektromobillar</h3>
+                        <p>Zamonaviy va ekologik toza elektr avtomobillar</p>
+                        <div class="car-features">
+                            <span><i class="fas fa-bolt"></i> Elektr</span>
+                            <span><i class="fas fa-users"></i> 5 o'rin</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="openModal('registerModal')">Navbatga yozilish</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=600&q=80" alt="Yuk mashina">
+                        <div class="car-badge">Biznes</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Yuk Mashinalari</h3>
+                        <p>Yuk tashish va logistika uchun transport vositalari</p>
+                        <div class="car-features">
+                            <span><i class="fas fa-gas-pump"></i> Metan/Dizel</span>
+                            <span><i class="fas fa-weight-hanging"></i> 10 tonna</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="openModal('registerModal')">Navbatga yozilish</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80" alt="Sport mashina">
+                        <div class="car-badge hot">Issiq</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Sport Mashinalar</h3>
+                        <p>Tezkor va zamonaviy sport avtomobillar</p>
+                        <div class="car-features">
+                            <span><i class="fas fa-gas-pump"></i> Benzin</span>
+                            <span><i class="fas fa-tachometer-alt"></i> 300+ km/s</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="openModal('registerModal')">Navbatga yozilish</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600&q=80" alt="Avtobus">
+                        <div class="car-badge">Transport</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Avtobuslar</h3>
+                        <p>Yo'lovchi tashish uchun katta transport vositalari</p>
+                        <div class="car-features">
+                            <span><i class="fas fa-gas-pump"></i> Metan/Dizel</span>
+                            <span><i class="fas fa-users"></i> 50+ o'rin</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="openModal('registerModal')">Navbatga yozilish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metan Gas Section -->
+    <section class="section metan-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge green">Metan Gaz</span>
+                <h2>Metan Gaz Stansiyalari</h2>
+                <p>Eng yaqin metan gaz to'ldirish stansiyalari va ularning navbat holati</p>
+            </div>
+            <div class="metan-grid">
+                <div class="metan-card">
+                    <div class="metan-icon">
+                        <img src="https://images.unsplash.com/photo-1545262810-a2e831cc00ca?w=600&q=80" alt="Metan stansiya">
+                    </div>
+                    <div class="metan-info">
+                        <h3>Toshkent Metan #1</h3>
+                        <div class="metan-status available">
+                            <i class="fas fa-circle"></i> Bo'sh
+                        </div>
+                        <p><i class="fas fa-map-marker-alt"></i> Toshkent sh., Chilonzor tumani</p>
+                        <div class="metan-queue">
+                            <span class="queue-count">3</span>
+                            <span>navbatda</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="openModal('registerModal')">Navbat olish</button>
+                    </div>
+                </div>
+                <div class="metan-card">
+                    <div class="metan-icon">
+                        <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=600&q=80" alt="Metan stansiya">
+                    </div>
+                    <div class="metan-info">
+                        <h3>Toshkent Metan #2</h3>
+                        <div class="metan-status busy">
+                            <i class="fas fa-circle"></i> Band
+                        </div>
+                        <p><i class="fas fa-map-marker-alt"></i> Toshkent sh., Yunusobod tumani</p>
+                        <div class="metan-queue">
+                            <span class="queue-count">12</span>
+                            <span>navbatda</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="openModal('registerModal')">Navbat olish</button>
+                    </div>
+                </div>
+                <div class="metan-card">
+                    <div class="metan-icon">
+                        <img src="https://images.unsplash.com/photo-1567581750075-4478e5043568?w=600&q=80" alt="Metan stansiya">
+                    </div>
+                    <div class="metan-info">
+                        <h3>Samarqand Metan #1</h3>
+                        <div class="metan-status available">
+                            <i class="fas fa-circle"></i> Bo'sh
+                        </div>
+                        <p><i class="fas fa-map-marker-alt"></i> Samarqand sh., Markaz</p>
+                        <div class="metan-queue">
+                            <span class="queue-count">1</span>
+                            <span>navbatda</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="openModal('registerModal')">Navbat olish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Queue Section -->
+    <section class="section queue-section" id="queue">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge blue">Navbat</span>
+                <h2>Hozirgi Navbat Holati</h2>
+                <p>Real vaqtda navbat holatini kuzating</p>
+            </div>
+            <div class="queue-board">
+                <div class="queue-header-row">
+                    <span>#</span>
+                    <span>Ism</span>
+                    <span>Mashina</span>
+                    <span>Stansiya</span>
+                    <span>Holat</span>
+                </div>
+                <div class="queue-list" id="queueList">
+                    <div class="queue-item active-queue">
+                        <span class="queue-num">1</span>
+                        <span>Aziza F.</span>
+                        <span>Cobalt - 01A123BC</span>
+                        <span>Toshkent #1</span>
+                        <span class="status-badge active">Xizmatda</span>
+                    </div>
+                    <div class="queue-item">
+                        <span class="queue-num">2</span>
+                        <span>Jasur K.</span>
+                        <span>Nexia - 01B456DE</span>
+                        <span>Toshkent #1</span>
+                        <span class="status-badge waiting">Kutmoqda</span>
+                    </div>
+                    <div class="queue-item">
+                        <span class="queue-num">3</span>
+                        <span>Nodira S.</span>
+                        <span>Spark - 01C789FG</span>
+                        <span>Toshkent #2</span>
+                        <span class="status-badge waiting">Kutmoqda</span>
+                    </div>
+                    <div class="queue-item">
+                        <span class="queue-num">4</span>
+                        <span>Bobur A.</span>
+                        <span>Malibu - 01D012HI</span>
+                        <span>Samarqand #1</span>
+                        <span class="status-badge waiting">Kutmoqda</span>
+                    </div>
+                    <div class="queue-item">
+                        <span class="queue-num">5</span>
+                        <span>Dilnoza R.</span>
+                        <span>Tracker - 01E345JK</span>
+                        <span>Toshkent #1</span>
+                        <span class="status-badge waiting">Kutmoqda</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge purple">Imkoniyatlar</span>
+                <h2>Nima uchun bizni tanlash kerak?</h2>
+                <p>Biz sizga eng yaxshi xizmatni taqdim etamiz</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Vaqtni Tejang</h3>
+                    <p>Onlayn navbat olish orqali uzoq kutish vaqtidan xalos bo'ling</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobil Qulay</h3>
+                    <p>Istalgan qurilmadan foydalanish imkoniyati - telefon, planshet, kompyuter</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Bildirishnomalar</h3>
+                    <p>Navbatingiz yaqinlashganda tezkor xabar olasiz</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Joylashuv</h3>
+                    <p>Eng yaqin stansiyalarni xaritada ko'ring va navbat oling</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Xavfsizlik</h3>
+                    <p>Ma'lumotlaringiz to'liq himoyalangan va xavfsiz</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Qo'llab-quvvatlash</h3>
+                    <p>Har doim yordam berishga tayyor jamoamiz bor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80" alt="Biz haqimizda">
+                    <div class="about-experience">
+                        <span class="exp-number">5+</span>
+                        <span class="exp-text">Yillik Tajriba</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="section-badge">Biz Haqimizda</span>
+                    <h2>AutoNavbat - Zamonaviy Navbat Tizimi</h2>
+                    <p>Biz O'zbekiston bo'ylab mashina egalari uchun qulay va tezkor navbat tizimini yaratdik. Bizning maqsadimiz - har bir haydovchining vaqtini tejash va xizmat ko'rsatish sifatini oshirish.</p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle"></i> Toshkent, Samarqand, Buxoro va boshqa shaharlarda</li>
+                        <li><i class="fas fa-check-circle"></i> 25+ metan gaz stansiyalari bilan hamkorlik</li>
+                        <li><i class="fas fa-check-circle"></i> 1500+ faol foydalanuvchilar</li>
+                        <li><i class="fas fa-check-circle"></i> Kuniga 350+ navbat xizmati</li>
+                    </ul>
+                    <button class="btn btn-primary btn-lg" onclick="openModal('registerModal')">
+                        <i class="fas fa-arrow-right"></i> Bepul Ro'yxatdan O'ting
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Aloqa</span>
+                <h2>Biz Bilan Bog'laning</h2>
+                <p>Savollaringiz bormi? Biz bilan bog'laning!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-cards">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Telefon</h3>
+                        <p>+998 90 123 45 67</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p>info@autonavbat.uz</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Manzil</h3>
+                        <p>Toshkent sh., Amir Temur ko'chasi 1</p>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm" onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <input type="text" placeholder="Ismingiz" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email manzilingiz" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Mavzu">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Xabaringiz" rows="5" required></textarea>
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        <i class="fas fa-paper-plane"></i> Yuborish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <i class="fas fa-car-side"></i>
+                        <span>Auto<strong>Navbat</strong></span>
+                    </a>
+                    <p>O'zbekistonning eng yaxshi mashina navbat tizimi. Vaqtingizni tejang, qulay xizmatdan foydalaning.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Tezkor Havolalar</h4>
+                    <ul>
+                        <li><a href="#home">Bosh sahifa</a></li>
+                        <li><a href="#cars">Mashinalar</a></li>
+                        <li><a href="#queue">Navbat</a></li>
+                        <li><a href="#about">Biz haqimizda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Xizmatlar</h4>
+                    <ul>
+                        <li><a href="#">Metan Gaz</a></li>
+                        <li><a href="#">Texnik Xizmat</a></li>
+                        <li><a href="#">Yuvish Xizmati</a></li>
+                        <li><a href="#">Sug'urta</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Yordam</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#contact">Aloqa</a></li>
+                        <li><a href="#">Maxfiylik Siyosati</a></li>
+                        <li><a href="#">Foydalanish Shartlari</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AutoNavbat. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('registerModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2>Ro'yxatdan O'tish</h2>
+                <p>Yangi hisob yarating va navbatga yoziling</p>
+            </div>
+            <form class="modal-form" id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ism</label>
+                        <input type="text" id="regFirstName" placeholder="Ismingiz" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="form-group">
+                        <label>Familiya</label>
+                        <input type="text" id="regLastName" placeholder="Familiyangiz" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Telefon raqam</label>
+                    <input type="tel" id="regPhone" placeholder="+998 90 123 45 67" required>
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="email@example.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <label>Mashina raqami</label>
+                    <input type="text" id="regCarNumber" placeholder="01A123BC" required>
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="form-group">
+                    <label>Mashina turi</label>
+                    <select id="regCarType" required>
+                        <option value="">Tanlang...</option>
+                        <option value="sedan">Sedan</option>
+                        <option value="suv">SUV / Krossover</option>
+                        <option value="elektro">Elektromobil</option>
+                        <option value="yuk">Yuk mashinasi</option>
+                        <option value="avtobus">Avtobus</option>
+                        <option value="boshqa">Boshqa</option>
+                    </select>
+                    <i class="fas fa-list"></i>
+                </div>
+                <div class="form-group">
+                    <label>Parol</label>
+                    <input type="password" id="regPassword" placeholder="Kamida 6 ta belgi" required minlength="6">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="form-group">
+                    <label>Parolni tasdiqlang</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Parolni qayta kiriting" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">Foydalanish shartlariga roziman</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                    <i class="fas fa-user-plus"></i> Ro'yxatdan O'tish
+                </button>
+                <p class="modal-switch">
+                    Hisobingiz bormi? <a href="#" onclick="switchModal('registerModal', 'loginModal')">Kirish</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('loginModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-sign-in-alt"></i>
+                </div>
+                <h2>Tizimga Kirish</h2>
+                <p>Hisobingizga kiring va navbatni boshqaring</p>
+            </div>
+            <form class="modal-form" id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email yoki Telefon</label>
+                    <input type="text" id="loginEmail" placeholder="email@example.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <label>Parol</label>
+                    <input type="password" id="loginPassword" placeholder="Parolingizni kiriting" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="form-options">
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Eslab qolish</label>
+                    </div>
+                    <a href="#" class="forgot-link">Parolni unutdingizmi?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                    <i class="fas fa-sign-in-alt"></i> Kirish
+                </button>
+                <p class="modal-switch">
+                    Hisobingiz yo'qmi? <a href="#" onclick="switchModal('loginModal', 'registerModal')">Ro'yxatdan o'tish</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <div class="modal-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 id="successTitle">Muvaffaqiyatli!</h2>
+                <p id="successMessage">Amal muvaffaqiyatli bajarildi.</p>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" onclick="closeModal('successModal')">
+                Yopish
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
